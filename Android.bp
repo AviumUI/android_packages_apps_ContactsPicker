@@ -38,6 +38,7 @@ android_library {
     ],
     resource_dirs: ["res"],
     static_libs: [
+        "androidx.activity_activity",
         "androidx.appcompat_appcompat",
         "androidx.compose.foundation_foundation",
         "androidx.compose.material_material-icons-extended",

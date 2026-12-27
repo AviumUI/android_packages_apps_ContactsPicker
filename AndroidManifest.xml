@@ -21,6 +21,7 @@
     <application
         android:name=".ContactsPickerApplication"
         android:label="@string/contacts_picker_app_label"
+        android:enableOnBackInvokedCallback="true"
         android:supportsRtl="true">
         <activity
             android:name=".ContactsPickerActivity"

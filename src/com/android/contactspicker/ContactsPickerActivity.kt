@@ -28,6 +28,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.LaunchedEffect
@@ -60,6 +61,7 @@ class ContactsPickerActivity : Hilt_ContactsPickerActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Trace.beginSection("$TAG#coldStart")
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         window.setHideOverlayWindows(true)

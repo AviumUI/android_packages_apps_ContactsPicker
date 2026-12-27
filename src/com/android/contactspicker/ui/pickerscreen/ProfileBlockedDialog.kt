@@ -15,21 +15,26 @@
  */
 package com.android.contactspicker.ui.pickerscreen
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.android.contactspicker.data.model.ProfileBlockedDialogData
 
 @Composable
 fun ProfileBlockedDialog(data: ProfileBlockedDialogData, onDismissRequest: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismissRequest,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = RoundedCornerShape(28.dp),
         title = { Text(text = data.title) },
         text = { Text(text = data.message) },
         confirmButton = {
-            TextButton(onClick = onDismissRequest) {
+            Button(onClick = onDismissRequest) {
                 Text(text = stringResource(android.R.string.ok))
             }
         },

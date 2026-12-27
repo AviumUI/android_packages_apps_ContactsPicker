@@ -16,15 +16,19 @@
 package com.android.contactspicker.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 /**
- * Theme based on Material You dynamic colors that observes the dark or light theme of the system.
+ * Theme based on Material 3 Expressive dynamic colors that observes the dark or light theme of the
+ * system.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ContactsPickerAppTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
@@ -34,5 +38,9 @@ fun ContactsPickerAppTheme(content: @Composable () -> Unit) {
             else -> dynamicLightColorScheme(context)
         }
 
-    MaterialTheme(colorScheme = colorScheme, content = content)
+    MaterialExpressiveTheme(
+        colorScheme = colorScheme,
+        motionScheme = MotionScheme.expressive(),
+        content = content,
+    )
 }
